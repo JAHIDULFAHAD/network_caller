@@ -1,39 +1,87 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# network_caller 🚀
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+A lightweight and reusable network caller package for Flutter applications.
+It simplifies HTTP requests and provides a clean response wrapper with error handling.
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
+---
 
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+## ✨ Features
 
-## Features
+- ✅ Simple GET request handling
+- ✅ Centralized network response model
+- ✅ Built-in error handling
+- ✅ Unauthorized callback support
+- ✅ Easy to integrate in any Flutter project
+- ✅ Clean and reusable architecture
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+---
 
-## Getting started
+## 📦 Installation
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+Add this dependency to your `pubspec.yaml`:
 
-## Usage
+```yaml
+dependencies:
+  network_caller:
+    git:
+      url: https://github.com/YOUR_USERNAME/network_caller.git
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+Then run:
+flutter pub get
 
-```dart
-const like = 'sample';
-```
+🚀 Usage
+Import the package
+import 'package:network_caller/network_caller.dart';
 
-## Additional information
+Create NetworkCaller instance
+final networkCaller = NetworkCaller(
+  onUnauthorize: () {
+    // Handle unauthorized access (e.g. logout user)
+  },
+  headers: {
+    'Content-Type': 'application/json',
+  },
+);
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Make a GET request
+final response = await networkCaller.getRequest(
+  url: 'https://example.com/api/data',
+);
+
+if (response.isSuccess) {
+  print(response.responseData);
+} else {
+  print(response.errorMessage);
+}
+
+📄 NetworkResponse Model
+class NetworkResponse {
+  final bool isSuccess;
+  final int responseCode;
+  final dynamic responseData;
+  final String? errorMessage;
+}
+
+🧪 Testing
+Run tests using:
+
+flutter test
+🛠 Requirements
+Dart SDK: >=3.0.0 <4.0.0
+
+Flutter: compatible with stable channel
+
+📌 Roadmap
+ POST / PUT / DELETE support
+
+ Timeout & retry handling
+
+ Token auto attach
+
+ Example project
+
+ Publish to pub.dev
+
+👨‍💻 Author
+Jahidul Haque Fahad
+Flutter Developer
